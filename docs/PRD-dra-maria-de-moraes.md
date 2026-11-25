@@ -40,20 +40,22 @@ Site institucional da **Dra. Maria de Moraes Advocacia**: uma página inicial de
 
 ## 3. Identidade visual
 
-Luxo discreto: branco predominante, muito espaço em branco, dourado apenas em detalhes. O efeito cinematográfico vem de fotografia, luz e movimento, não de excesso de cor.
+Luxo discreto, em paleta escura "Noite e ouro" (escolhida pela cliente em novembro de 2026): fundo azul-noite, texto claro e dourado da marca em detalhes e botões. O efeito cinematográfico vem de fotografia, luz e movimento, não de excesso de cor.
 
 ### Paleta
 
+Os nomes dos tokens vêm da paleta clara original e hoje indicam o papel de cada cor.
+
 | Token | Hex | Uso |
 | --- | --- | --- |
-| `--branco` | #FFFFFF | Fundo predominante |
-| `--off-white` | #FAF8F4 | Fundo de seções alternadas |
-| `--champagne` | #E9DFC9 | Blocos de apoio, molduras de foto, hover suave |
-| `--dourado` | #C6A15B | Logomarca, filetes, numeração, ícones, sublinhados, títulos grandes |
-| `--dourado-texto` | #8C6D2F | Texto dourado pequeno sobre branco (contraste AA) |
-| `--grafite` | #292929 | Texto principal, rodapé e a única seção escura |
+| `--branco` | #0B1424 | Fundo principal (azul-noite) |
+| `--off-white` | #121D31 | Fundo de seções alternadas; texto claro (#F1ECE3) nas seções escuras |
+| `--champagne` | #1D2A42 | Blocos de apoio, molduras de foto |
+| `--dourado` | #C6A15B | Logomarca, filetes, numeração, ícones, sublinhados |
+| `--dourado-texto` | #D9BC8A | Texto dourado pequeno sobre o fundo escuro (contraste AA) |
+| `--grafite` | #E6E3DC | Texto principal; nas seções escuras e no rodapé, fundo azul mais profundo (#060C18) |
 
-O dourado #C6A15B não tem contraste suficiente para texto corrido sobre branco: use `--dourado-texto` em textos pequenos.
+Botões preenchidos usam ouro metálico (degradê #A37B4A → #D9BC8A → #B2966E) com texto azul-noite.
 
 ### Tipografia
 
@@ -391,7 +393,7 @@ Todo o conteúdo deve ser informativo, verdadeiro e discreto, conforme o Provime
 - [ ] As rotas da seção 4 existem e todos os links internos funcionam.
 - [ ] Os textos da seção 5 e as listas da seção 6 aparecem sem alteração de redação.
 - [ ] Direito Tributário é a primeira área e exibe o selo "Área de especialização".
-- [ ] Branco é a cor dominante; há exatamente uma seção de fundo grafite na página inicial, além do rodapé.
+- [ ] Paleta "Noite e ouro" em todo o site; há exatamente uma seção de fundo mais profundo na página inicial (o interlúdio), além do rodapé.
 - [ ] As nove fotos da advogada estão posicionadas, sem repetição na mesma tela e sem distorção.
 - [ ] A logomarca aparece no cabeçalho, no interlúdio e no rodapé, fiel à arte original.
 - [ ] O botão de WhatsApp abre a conversa com a mensagem padrão; o formulário entrega o e-mail e exige o consentimento.

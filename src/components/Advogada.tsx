@@ -56,7 +56,14 @@ export const Advogada = () => (
         </div>
       </div>
 
-      <ul data-revelar-grupo className="galeria mt-(--espaco-bloco) flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:pb-0">
+      {/* No celular a galeria rola para o lado: tabIndex deixa o teclado
+          alcançá-la e rolá-la com as setas. */}
+      <ul
+        data-revelar-grupo
+        tabIndex={0}
+        aria-label="Galeria de fotos da advogada"
+        className="galeria mt-(--espaco-bloco) flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 lg:grid lg:grid-cols-3 lg:gap-8 lg:overflow-visible lg:pb-0"
+      >
         {fotos.galeria.map((foto) => (
           <li
             key={foto.alt}

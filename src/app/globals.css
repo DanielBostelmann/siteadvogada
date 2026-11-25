@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
-/* Tokens da identidade visual (PRD, seção 3). A paleta padrão do Tailwind é
-   removida: só existem as seis cores do projeto. */
+/* Tokens da identidade visual. A paleta padrão do Tailwind é removida: só
+   existem as seis cores do projeto. Paleta escolhida: "Noite e ouro" (fundo
+   azul-noite, texto claro, dourado da marca). Os nomes vêm da paleta original
+   e hoje indicam o papel de cada cor, não o tom:
+   - branco: fundo principal (azul-noite);
+   - off-white: fundo das seções alternadas e, nas seções escuras, o texto;
+   - champagne: blocos de apoio e molduras;
+   - grafite: texto principal e, nas seções escuras, o fundo mais profundo. */
 @theme {
   --color-*: initial;
-  --color-branco: #ffffff;
-  --color-off-white: #faf8f4;
-  --color-champagne: #e9dfc9;
+  --color-branco: #0b1424;
+  --color-off-white: #121d31;
+  --color-champagne: #1d2a42;
   --color-dourado: #c6a15b;
-  --color-dourado-texto: #8c6d2f;
-  --color-grafite: #292929;
+  --color-dourado-texto: #d9bc8a;
+  --color-grafite: #e6e3dc;
 
   --radius-moldura: 3px;
 }
@@ -375,17 +381,12 @@ html[data-abertura="tocar"] .abertura-monograma {
   --ease-mascara: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-toque: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Superfícies: sombra em camadas no lugar de borda (anel de 1 px, leve
-     elevação e profundidade). Cartões somam a sombra ambiente longa. */
-  --sombra-borda:
-    0 0 0 1px rgb(0 0 0 / 0.06),
-    0 1px 2px -1px rgb(0 0 0 / 0.06),
-    0 2px 4px 0 rgb(0 0 0 / 0.04);
-  --sombra-cartao:
-    var(--sombra-borda),
-    0 24px 60px -40px rgb(0 0 0 / 0.25);
-  /* Contorno neutro das fotos: preto puro a 10% no claro, branco no escuro. */
-  --contorno-foto: rgb(0 0 0 / 0.1);
+  /* Superfícies: no fundo escuro, sombras de profundidade não aparecem; a
+     borda vira um anel claro de 1 px, feito com sombra no lugar de borda. */
+  --sombra-borda: 0 0 0 1px rgb(255 255 255 / 0.08);
+  --sombra-cartao: 0 0 0 1px rgb(255 255 255 / 0.08);
+  /* Contorno neutro das fotos: branco puro a 10% sobre o fundo escuro. */
+  --contorno-foto: rgb(255 255 255 / 0.1);
 }
 
 /* Contorno de 1 px por dentro das fotos, que não altera o tamanho delas. */
@@ -710,77 +711,21 @@ html[data-movimento="on"] [data-revelar-mascara] [data-mascara="janela"] {
   }
 }
 
-/* Prévia de paletas (temporária). O seletor no canto da tela troca o atributo
-   data-paleta do <html>; aqui cada paleta redefine os seis tokens de cor, sem
-   mexer em layout. Remover antes do lançamento, junto com SeletorPaleta. */
-
-/* A. Prata: claro e frio, da referência 1. O dourado-texto escurece um pouco
-   para manter o contraste AA sobre o fundo prata. */
-html[data-paleta="prata"] {
-  --color-branco: #f3f2f2;
-  --color-off-white: #e8e7e6;
-  --color-champagne: #d6d4d2;
-  --color-dourado: #c6a15b;
-  --color-dourado-texto: #765a24;
-  --color-grafite: #292929;
-}
-
-/* B. Noite e ouro: escuro, da referência 2. O fundo vira azul-noite e o texto
-   fica claro. Nas seções escuras e no rodapé o fundo desce para um azul mais
-   profundo, e os botões preenchidos viram ouro metálico. */
-html[data-paleta="noite"] {
+/* Paleta "Noite e ouro": controles nativos (barra de rolagem, seleção,
+   caixa de seleção) no modo escuro. */
+html {
   color-scheme: dark;
-  --color-branco: #0b1424;
-  --color-off-white: #121d31;
-  --color-champagne: #1d2a42;
-  --color-dourado: #c6a15b;
-  --color-dourado-texto: #d9bc8a;
-  --color-grafite: #e6e3dc;
 }
-html[data-paleta="noite"] {
-  --sombra-borda: 0 0 0 1px rgb(255 255 255 / 0.08);
-  --sombra-cartao: 0 0 0 1px rgb(255 255 255 / 0.08);
-  --contorno-foto: rgb(255 255 255 / 0.1);
-}
-html[data-paleta="noite"] :is(section, footer).bg-grafite {
+
+/* Seções escuras (interlúdio) e rodapé: o fundo desce para um azul mais
+   profundo e o texto claro vem do off-white. */
+:is(section, footer).bg-grafite {
   --color-grafite: #060c18;
   --color-off-white: #f1ece3;
 }
-html[data-paleta="noite"] :is(a, button).bg-grafite {
-  background-image: linear-gradient(100deg, #a37b4a 0%, #d9bc8a 48%, #b2966e 100%);
-  color: var(--color-branco);
-}
 
-/* C. Grafite e ouro: seções do meio em prata, cabeçalho e topo em grafite.
-   No topo, o botão preenchido vira contorno dourado e se preenche no hover. */
-html[data-paleta="grafite"] {
-  --color-branco: #ecebea;
-  --color-off-white: #e2e0de;
-  --color-champagne: #d6d4d2;
-  --color-dourado: #c6a15b;
-  --color-dourado-texto: #765a24;
-  --color-grafite: #292929;
-}
-html[data-paleta="grafite"] :is(#inicio, header.fixed) {
-  --contorno-foto: rgb(255 255 255 / 0.1);
-  --color-branco: #292929;
-  --color-off-white: #313132;
-  --color-champagne: #3a3a3b;
-  --color-dourado-texto: #d9bc8a;
-  --color-grafite: #f0eeea;
-  /* O texto sem classe de cor herda a cor já calculada no <body>: é preciso
-     declarar de novo para ela seguir os tokens desta área. */
-  color: var(--color-grafite);
-}
-html[data-paleta="grafite"] header.fixed > span:first-child {
-  opacity: 1;
-}
-html[data-paleta="grafite"] #inicio a.bg-grafite {
-  background-color: transparent;
-  box-shadow: inset 0 0 0 1px var(--color-dourado);
-  color: var(--color-dourado-texto);
-}
-html[data-paleta="grafite"] #inicio a.bg-grafite:hover {
-  background-color: var(--color-dourado);
+/* Botões preenchidos: ouro metálico com texto azul-noite. */
+:is(a, button).bg-grafite {
+  background-image: linear-gradient(100deg, #a37b4a 0%, #d9bc8a 48%, #b2966e 100%);
   color: var(--color-branco);
 }
