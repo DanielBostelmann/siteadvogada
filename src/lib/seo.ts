@@ -5,8 +5,11 @@ import { areas } from "@/content/areas";
 
 type DadosDaPagina = { titulo: string; descricao: string; caminho: string };
 
+// O "?v=" muda o endereço quando a imagem muda: WhatsApp, Facebook e LinkedIn
+// guardam a imagem pelo endereço e só buscam a nova se ele for outro.
+// v=2: versão na paleta "Noite e ouro".
 const IMAGEM_DE_COMPARTILHAMENTO = {
-  url: "/compartilhamento.jpg",
+  url: "/compartilhamento.jpg?v=2",
   width: 1200,
   height: 630,
   alt: "Logomarca da Dra. Maria de Moraes Advocacia ao lado de um retrato da advogada.",

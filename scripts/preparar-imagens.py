@@ -156,10 +156,25 @@ def preparar_fotos():
 
 
 def preparar_compartilhamento():
-    """Imagem de compartilhamento (Open Graph), 1200x630: logomarca e retrato."""
-    grafite = (41, 41, 41)
+    """Imagem de compartilhamento (Open Graph), 1200x630: logomarca e retrato,
+    na paleta "Noite e ouro" do site (fundo azul-noite, dourado da marca)."""
+    noite = (11, 20, 36)  # --color-branco: fundo principal do site
+    noite_clara = (21, 34, 58)  # brilho suave atrás da logomarca
     dourado = (198, 161, 91)
-    tela = Image.new("RGB", (1200, 630), grafite)
+    tela = Image.new("RGB", (1200, 630), noite)
+
+    # Brilho radial discreto atrás da logomarca, para dar profundidade.
+    brilho = Image.new("L", (1200, 630), 0)
+    centro_x, centro_y, raio = 360, 315, 420
+    for y in range(630):
+        for x in range(0, 1200, 2):
+            d = ((x - centro_x) ** 2 + (y - centro_y) ** 2) ** 0.5 / raio
+            if d < 1:
+                valor = round(255 * (1 - d) ** 2)
+                brilho.putpixel((x, y), valor)
+                if x + 1 < 1200:
+                    brilho.putpixel((x + 1, y), valor)
+    tela = Image.composite(Image.new("RGB", (1200, 630), noite_clara), tela, brilho)
 
     foto = Image.open(FOTOS_SAIDA / "foto-06.jpg").convert("RGB")
     largura_foto, altura_foto = 400, 510
@@ -176,7 +191,7 @@ def preparar_compartilhamento():
 
     # Moldura fina dourada, deslocada atrás da foto, como no site.
     moldura = Image.new("RGB", (largura_foto, altura_foto), dourado)
-    miolo = Image.new("RGB", (largura_foto - 2, altura_foto - 2), grafite)
+    miolo = Image.new("RGB", (largura_foto - 2, altura_foto - 2), noite)
     moldura.paste(miolo, (1, 1))
     tela.paste(moldura, (foto_x + 18, foto_y + 18))
     tela.paste(foto, (foto_x, foto_y))
