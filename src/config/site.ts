@@ -13,6 +13,15 @@ const TITULO_CONFIRMADO = true;
 const WHATSAPP_NUMERO = "5569992593775";
 const TELEFONE_EXIBICAO = "(69) 99259-3775";
 
+// Endereço público do site, usado na prévia de compartilhamento, no endereço
+// canônico, no sitemap, no robots e nos dados estruturados. Na Vercel,
+// VERCEL_PROJECT_PRODUCTION_URL traz o domínio de produção do projeto (sem
+// "https://"): hoje siteadvogada.vercel.app. Quando mariademoraes.adv.br for
+// registrado e ligado ao projeto na Vercel, ele passa a valer sozinho, sem
+// mudança no código. Fora da Vercel (build local), vale o endereço atual.
+const DOMINIO_DE_PRODUCAO =
+  process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "siteadvogada.vercel.app";
+
 export const site = {
   nome: "Maria de Moraes",
   marca: "Dra. Maria de Moraes — Advocacia",
@@ -29,8 +38,9 @@ export const site = {
     whatsapp: WHATSAPP_NUMERO,
   },
   abrangencia: "Atendimento em todo o Brasil",
+  // Domínio planejado; ainda não registrado (CONFIRMAR).
   dominio: "mariademoraes.adv.br",
-  url: "https://mariademoraes.adv.br",
+  url: `https://${DOMINIO_DE_PRODUCAO}`,
   whatsappMensagem:
     "Olá, Dra. Maria de Moraes. Gostaria de agendar um atendimento.",
 } as const;
